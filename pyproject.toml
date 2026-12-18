@@ -1,0 +1,6 @@
+[project]
+name = "handoff-audit"
+version = "0.1.0"
+description = "Exact offline checks for a paired conversation audit"
+requires-python = ">=3.10"
+dependencies = []

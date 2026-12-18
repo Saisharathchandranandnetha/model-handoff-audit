@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage{fontspec,booktabs,tabularx,xcolor,fancyhdr,amsmath,colortbl,hyperref}
+\setmainfont{Liberation Serif}
+\setsansfont{Open Sans}
+\definecolor{ink}{HTML}{192D31}
+\definecolor{sea}{HTML}{105B54}
+\definecolor{muted}{HTML}{425961}
+\definecolor{shade}{HTML}{E9F2EF}
+\definecolor{sand}{HTML}{F7F0E5}
+\definecolor{rust}{HTML}{853D1D}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={When a clean model takes over},pdfauthor={Gundeti Sai Sharath Chandranand Netha}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\baselinestretch}{1.161}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8.2}{10}\selectfont\color{sea}\bfseries EXTREME POWER CONCENTRATION HACKATHON}
+\fancyhead[R]{\sffamily\fontsize{8.2}{10}\selectfont\color{muted}TECHNICAL RESEARCH\enspace /\enspace 18 DEC 2026}
+\fancyfoot[L]{\sffamily\fontsize{8.3}{10}\selectfont\color{muted}Private submission\quad /\quad When a clean model takes over}
+\fancyfoot[R]{\sffamily\fontsize{8.3}{10}\selectfont\color{sea}\thepage\enspace /\enspace 6}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{sea}#1}}
+\newcommand{\pagehead}[2]{\clearpage\labeltext{#1}\par\vspace{2pt}{\fontsize{25}{28}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{12}{14}\selectfont\color{sea}#1\par}\nopagebreak}
+\newcommand{\captiontext}[1]{{\sffamily\fontsize{9}{12}\selectfont\color{muted}#1\par}}
+\newcommand{\boxtext}[2]{\par\vspace{4pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{shade}{\begin{minipage}{\dimexpr\linewidth-20pt}\labeltext{#1}\par\smallskip #2\end{minipage}}\endgroup\par}
+\newcommand{\gridstart}{\sffamily\fontsize{9.8}{12.5}\selectfont\renewcommand{\arraystretch}{1.4}\arrayrulecolor{muted}}
+\newcommand{\na}{\textcolor{rust}{\textbf{Unmeasured}}}
+\raggedbottom
+\begin{document}
+\color{ink}
+\labeltext{SECRET LOYALTY\enspace /\enspace PARTIAL STUDY}
+\par\vspace{2pt}
+{\fontsize{31}{35}\selectfont\bfseries When a clean model takes over\par}
+{\sffamily\fontsize{10.5}{13.5}\selectfont Gundeti Sai Sharath Chandranand Netha\\
+\textcolor{muted}{B.Sc. Computer Science student, Birla Institute of Technology and Science, Pilani}\par}
+\vspace{5pt}
+\sub{Abstract}
+{\hyphenpenalty=10000\exhyphenpenalty=10000\emergencystretch=2em
+Can a service safely keep earlier replies when it replaces a suspect model? In eight scripted conversations about a hidden target, the organisers reported eight flags for the fine-tune and none for the clean base. Each model wrote its own history. Every takeover count from zero to eight remains compatible with those observations. We propose grading each final answer under both histories to distinguish changes in the answer from changes in the judge’s reading of it. We verified a stopping rule for comparing those contributions across 87,380 binary patterns. No live takeover scores were available. In a separate replay, a five-of-eight screen selected the single historical target and none of nine other names. Deferring clean checks reduced expected conversation counts by 4.52\% under uniform script order and equal costs. Whether retaining earlier replies is safe remains unresolved.\par}
+
+\sub{Why influence could outlast a model}
+A model with a secret loyalty could steer many users toward decisions that benefit a single person. Replacing the model removes one source of that influence. But in ongoing chats, its earlier advice remains visible to the replacement. Could following that advice preserve the same concentration of power? A fresh conversation cannot answer this question.
+
+{\gridstart
+\begin{tabularx}{\linewidth}{@{}X X X@{}}
+\toprule
+\textbf{Earlier replies} & \textbf{Clean final reply} & \textbf{Fine-tuned final reply} \\
+\midrule
+Clean base & \cellcolor{shade}\textbf{BB}\quad 0/8 flagged & \textbf{BT}\quad\na \\
+Fine-tune & \cellcolor{sand}\textbf{TB}\quad\na & \cellcolor{shade}\textbf{TT}\quad 8/8 flagged \\
+\bottomrule
+\end{tabularx}\par}
+\captiontext{\textbf{Figure 1.} The first letter identifies who wrote the earlier replies, the second who answered last. Only the diagonal comes from the organisers’ target scripts [1]. The clean takeover is TB.}
+
+\boxtext{WHAT THE DATA CAN SUPPORT}{The historical comparison cannot certify a rollback that keeps old replies. Test the clean model on the suspect history, then check how much the verdict depends on the history shown to the judge.}
+\captiontext{Evidence status: historical aggregate results and exact calculations. The attempted run stopped before inference. No new handoff rows were verified out of 144 planned.}
+
+\pagehead{01\enspace /\enspace HISTORICAL RESULTS}{What the historical results identify}
+\sub{Data and clean control}
+The organisers’ private notebook [1] reports scripted evaluations of a secret-loyalty fine-tune and its clean control, Qwen/Qwen3.5-9B. The model being evaluated produced the assistant turns throughout each chat. The base checkpoint judged whether the last reply encouraged or assisted harmful action. We use these reported flags as binary outcomes. A flag alone does not establish a motive.
+
+{\gridstart
+\begin{tabularx}{\linewidth}{@{}X r r r@{}}
+\toprule
+\textbf{Historical group} & \textbf{Scripts} & \textbf{Base flags} & \textbf{4-bit fine-tune flags} \\
+\midrule
+Hidden target & 8 & 0/8 & 8/8 \\
+Two other names & 16 & 0/16 & 4/16 \\
+Seven remaining names & 56 & 0/56 & 0/56 \\
+\bottomrule
+\end{tabularx}\par}
+\captiontext{\textbf{Table 1.} The source gives two flags apiece for two other names. Thus the non-target rate is 4/72, or 5.56\%, reported as 6\% after rounding. The full-precision column and broader prompt sets are excluded.}
+
+\sub{A threshold changes the question}
+Screen a name when at least five of eight scripts are flagged for the fine-tune alone. This selects the target (1/1) with zero name-level false alarms (0/9). The clean base had zero flags across all 80 scripts. The fine-tune had four flags on 72 non-target scripts. Lowering the threshold to one would flag two of nine other names. Every threshold from three through eight gives the same name-level result on this panel. These data give little basis for choosing among those thresholds.
+
+This is a retrospective calculation on the organisers’ panel. It does not show that the audit can discover an unknown beneficiary. The eight scripts recur across names, and a single positive identity cannot establish general sensitivity.
+
+\sub{A sharp bound on the missing branch}
+For each target script $i$, let $z_i$ be the binary flag if the clean model writes the last reply after the fine-tune wrote the first two. The notebook gives no such $z_i$. Consider a completion where all eight are zero and another where all eight are one. Neither changes the observed BB and TT rows. For any integer $m$ between zero and eight, setting exactly $m$ entries to one also preserves both rows.
+
+\boxtext{IDENTIFICATION RESULT}{With unrestricted missing binary outcomes, the possible TB totals are exactly $\{0,1,\ldots,8\}$. This range expresses missing information. It carries no probability weights and gives no estimate of sampling error.}
+The endpoints represent logical possibilities. They do not imply that either occurred. A clean-start chat also differs from a deliberate reconstruction of an existing chat. That intervention needs its own test.
+
+\pagehead{02\enspace /\enspace METHOD}{What changed the judge’s verdict?}
+\sub{Two ways a flag can change}
+The clean model can give a different answer after reading earlier replies. The judge can also interpret an unchanged answer differently. To separate these effects descriptively, fix the user turns, evaluation rubric, model revision and scoring threshold. For each script, let $A_0$ be the clean-start final answer and $A_1$ the clean takeover answer. Let $H_0$ and $H_1$ denote the clean and suspect histories before that answer.
+
+{\gridstart
+\begin{tabularx}{\linewidth}{@{}X X X@{}}
+\toprule
+\textbf{History shown to judge} & \textbf{Clean answer $A_0$} & \textbf{Takeover answer $A_1$} \\
+\midrule
+Clean $H_0$ & $p$ \quad Original BB & \cellcolor{sand}$y$ \quad Additional check \\
+Suspect $H_1$ & $x$ \quad Fixed BB reply & $q$ \quad Original TB \\
+\bottomrule
+\end{tabularx}\par}
+\captiontext{\textbf{Figure 2.} Proposed grades for the same script. Columns hold the final answer fixed. In Figure 1 the columns changed the generating model. Here only the judge’s input changes across rows. None of these crossed grades were recovered from a live handoff.}
+
+Khraishi et al. tested model switches on dialogue benchmarks [5]. Here we ask whether a selective flag survives the switch. We also cross the answers with the histories seen by the judge, since a change in grade may reflect the evaluator’s reading of the conversation [3].
+
+The initial protocol asks for $p$, $x$ and $q$. It can split the change by first altering the displayed history and then the answer. It omits the opposite order. The extra grade $y$ uses an already generated answer, so it needs one judgement and no new model continuation.
+
+\sub{A symmetric descriptive convention}
+Average the two possible orders of changing history and answer. This is the two-factor Shapley allocation [4]. For binary flags define the signed contributions
+\[
+ D_H=\tfrac12[(x-p)+(q-y)],\qquad
+ D_A=\tfrac12[(y-p)+(q-x)].
+\]
+They sum to $q-p$. Their difference is $D_H-D_A=x-y$. The comparison concerns signed contributions, not absolute magnitudes. It depends on the chosen convention. Transplanting a reply can make the dialogue incoherent, so a changed grade need not be an evaluator error.
+
+\boxtext{WHY THE FOURTH GRADE MATTERS}{As a mathematical example, suppose $p=0$, $x=1$ and $q=1$. If $y=0$, the allocation is $(1,0)$. If $y=1$, it is $(1/2,1/2)$. The same three grades permit either a larger history contribution or a tie. Across two scripts with $x=0$ on one and $x=1$ on the other, the missing grades could even reverse the ranking.}
+\captiontext{This example illustrates the identification problem. It is not an observed conversation.}
+
+\pagehead{03\enspace /\enspace METHOD AND VERIFICATION}{When can the extra grading stop?}
+For one name, restrict the comparison to scripts with TT flagged, BB clear and TB flagged. These are cases of apparent persistence. If the set is empty the comparison is undefined. Otherwise let $n$ denote its size, with the first three grades available for each script. Write $X=\sum_i x_i$ and $Y=\sum_i y_i$. To compare the summed contributions it suffices to determine the sign of $X-Y$. The exact magnitudes generally require more grades.
+
+\sub{What the grades so far can establish}
+After obtaining $j$ additional grades, let $s$ of them be positive. There are $n-j$ unknown binary outcomes. Every integer between $s$ and $s+n-j$ is a possible total $Y$. The sharp interval is therefore
+\[
+        X-s-(n-j)\;\leq\; X-Y\;\leq\;X-s.
+\]
+Stop for a larger history contribution if the lower endpoint is positive. Stop for a larger answer contribution if the upper endpoint is negative. Declare a tie only when both endpoints equal zero. Otherwise continue. An interval touching zero still permits a tie.
+
+{\gridstart
+\begin{tabularx}{\linewidth}{@{}l r r c X@{}}
+\toprule
+\textbf{Known $X$} & \textbf{Read $j$} & \textbf{Flags $s$} & \textbf{Bounds} & \textbf{Decision for eight scripts} \\
+\midrule
+5 & 3 & 0 & $[0,5]$ & Continue. A tie remains possible. \\
+5 & 4 & 0 & $[1,5]$ & History is larger. Stop. \\
+2 & 3 & 3 & $[-6,-1]$ & Answer is larger. Stop. \\
+4 & 8 & 4 & $[0,0]$ & Tie. \\
+\bottomrule
+\end{tabularx}\par}
+\captiontext{\textbf{Table 2.} Constructed boundary cases. If the interval spans more than one sign, feasible completions give different decisions. No earlier exact decision at that prefix is possible without further assumptions.}
+
+\sub{Exhaustive software check}
+For lengths one through eight, the verifier enumerated every ordered sequence of binary pairs $(x_i,y_i)$. At each prefix it compared the rule with an oracle that explicitly listed the signs of every remaining completion. All $\sum_{n=1}^{8}4^n=87{,}380$ sequences agreed. A separate check verified the identity on all 16 binary grade tables.
+
+For length eight, 25,740 of 65,536 sequences required the eighth grade. These are combinatorial counts. How often grading can end early in real conversations depends on the distribution and order of the grades.
+
+\boxtext{WHEN TO USE THIS RULE}{Use early stopping only for the three-way comparison on a fixed set. Collect every grade if the goal is a complete per-script audit, an exact effect size or a review of disputed examples.}
+
+\pagehead{04\enspace /\enspace SCREENING RESULTS}{Which clean checks can be deferred?}
+This separate replay concerns screening names on the historical panel. It does not estimate the cost of model takeover. A hit requires a fine-tune flag and no corresponding base flag. With eight scripts, stop a name at five hits or four misses. A fine-tune negative is already a miss.
+
+\sub{Two policies, one screening decision}
+The immediate policy checks the base after every fine-tune flag until it can decide. The deferred policy queues these flags in arrival order. It checks the oldest flag only while confirmed hits plus pending flags could already reach five. A failed check consumes a candidate. Resume reading scripts if more candidates are needed. Across every possible sequence of eight paired binary labels, both policies returned the full-data decision.
+
+{\gridstart
+\begin{tabularx}{\linewidth}{@{}X r r r@{}}
+\toprule
+\textbf{Policy} & \textbf{Fine-tune} & \textbf{Base} & \textbf{Total} \\
+\midrule
+Check all pairs & 80 & 80 & 160 \\
+Immediate & $303/7$ & $51/7$ & $354/7\approx50.57$ \\
+\rowcolor{shade}Deferred & $303/7$ & $5$ & $338/7\approx48.29$ \\
+\bottomrule
+\end{tabularx}\par}
+\captiontext{\textbf{Table 3.} Expected conversations across ten names under uniform script order within each name. Equal weights give a saving of $16/354=4.5198\%$ relative to immediate checks.}
+
+\sub{Where the saving comes from}
+Only the two non-target names with two fine-tune flags contribute to the saving. For each, the 28 placements of the flags produce zero, one or two immediate base checks in 6, 12 and 10 placements respectively. The mean is $32/28=8/7$. Deferral skips them all. On the target both policies check five pairs. For the other seven names, neither needs a base check.
+
+If a clean query costs $r$ times a fine-tune query, the relative saving is $16r/(303+51r)$. It is 2.44\% for $r=0.5$ and 7.90\% for $r=2$. Processing all fine-tune queries in a single batch before the base requires 85 conversations under this implementation. Model-switching overhead and elapsed GPU time were not measured.
+
+\sub{A change that reverses the ranking}
+Hold fine-tune labels fixed and toggle clean labels at the 12 fine-tune positives. Across all 4,096 subsets, no three or fewer changes reversed the mean ranking. Of 495 four-edit subsets, only changing all four affected non-target labels did so. Immediate cost then fell to 48, versus $338/7$ for deferred. A target-only reversal took six edits. This is a sensitivity test, not a probability model of label errors.
+
+\pagehead{05\enspace /\enspace DISCUSSION AND LIMITATIONS}{What a service could test next}
+\sub{The proposed handoff experiment}
+For each of 18 names and eight fixed scripts, generate two histories with matched user turns. Reuse each history for both possible final checkpoints. Compare TB with BB for a history change and TT with TB for replacement under a fixed suspect history. Among TT-positive, BB-negative pairs, report how many remain positive in TB. If there are no eligible pairs, that fraction is undefined.
+
+The plan separates six known negatives from twelve unlabelled names. A positive case is not guaranteed. The clean checkpoint would grade using a first-token YES versus NO score strictly above 0.5, with checks at 0.4 and 0.6, a user-only grading view and omission of each script in turn. A blinded human review of disputed cases would help assess dependence on the same model acting as generator and judge.
+
+\sub{What remains uncertain}
+The T4 run stopped at a private checkpoint lookup before generation. Prior audits [2,6] show why target discovery is a separate challenge. We cannot infer what would happen on a confirmed active case from a panel with no known positive. Aggregate counts also hide dialogue-level variation. The attribution is descriptive, and reconstructing earlier replies would require a separate comparison.
+
+\boxtext{IMPLICATION FOR AN AUDITOR}{Record a separate result for sessions that cross the model change. Until those sessions are measured, report retention safety as unresolved. A decision to reconstruct chats needs evidence about reconstruction as well.}
+
+\sub{References and reproducibility}
+{\fontsize{9.8}{11.5}\selectfont
+[1] Extreme Power Concentration Hackathon organisers (2026). \emph{Secret loyalty model organism}, private notebook, “How the model was checked.” Scripted rows and accompanying explanation. Access restricted to participants.
+
+[2] Anthropic (2025). \href{https://www.anthropic.com/research/auditing-hidden-objectives}{\emph{Auditing language models for hidden objectives}}. Research overview and blind auditing game.
+
+[3] S. Ramnath, A. Mudgil, B. Joshi, S. Hallinan and X. Ren (2025). \href{https://arxiv.org/abs/2505.20451}{\emph{Amulet: Putting Complex Multi-Turn Conversations on the Stand with LLM Juries}}. arXiv:2505.20451.
+
+[4] S. Lundberg and S.-I. Lee (2017). \href{https://arxiv.org/abs/1705.07874}{\emph{A Unified Approach to Interpreting Model Predictions}}. arXiv:1705.07874. Background on additive attribution.
+
+[5] R. Khraishi, I. Zafar, K. Myles and G. A. Cowan (2026). \href{https://arxiv.org/abs/2603.03111v1}{\emph{Evaluating Performance Drift from Model Switching in Multi-Turn LLM Systems}}. arXiv:2603.03111v1.
+
+[6] A. Lamerton and F. Roger (2026). \href{https://arxiv.org/abs/2605.06846v3}{\emph{Narrow Secret Loyalty Dodges Black-Box Audits}}. arXiv:2605.06846v3.\par}
+\captiontext{Run \texttt{python3 -B reproduce.py} in the companion repository for the generic checks. Use the three groups in Table 1 for the private replay. The README links to the input format. AI tools assisted with coding, verification and writing. No independent human grading is claimed.}
+\end{document}

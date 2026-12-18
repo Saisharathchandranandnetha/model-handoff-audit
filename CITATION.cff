@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+title: "When a clean model takes over"
+type: software
+message: "For private review, cite the technical report by Gundeti Sai Sharath Chandranand Netha and the commit examined."
+authors:
+  - family-names: "Gundeti Sai Sharath Chandranand Netha"
+    affiliation: "Birla Institute of Technology and Science, Pilani"
